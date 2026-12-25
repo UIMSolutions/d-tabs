@@ -1,0 +1,60 @@
+extends layout
+
+block content
+	- import std.conv : to;
+	- import std.datetime : DateTime;
+	.row.row-cards
+		.col-md-6
+			form.card(method="post", action="/tabs")
+				.card-header
+					h2.card-title= view.t("library.new")
+				.card-body
+					.mb-3
+						label.form-label(for="title")= view.t("tab.title")
+						input#title.form-control(name="title", maxlength="200", placeholder="#{view.t(`tab.untitled`)}", autocomplete="off")
+					.mb-3
+						label.form-label(for="tuning")= view.t("tab.tuning")
+						select#tuning.form-select(name="tuning")
+							- foreach (x; view.tunings)
+								- import std.array : join;
+								option(value="#{x.name}")= x.name ~ " (" ~ x.strings.join(" ") ~ ")"
+					button.btn.btn-primary(type="submit")= view.t("library.create")
+		.col-md-6
+			form.card(method="post", action="/import", enctype="multipart/form-data")
+				.card-header
+					h2.card-title= view.t("library.import")
+				.card-body
+					.mb-3
+						label.form-label(for="file")= view.t("library.file")
+						input#file.form-control(type="file", name="file", accept="#{view.accept}", required)
+						.form-hint= view.t("library.importHint")
+					button.btn.btn-primary(type="submit")= view.t("library.importAction")
+		.col-12
+			.card
+				.card-header
+					h2.card-title= view.t("library.title")
+				- if (!view.library.length)
+					.card-body.text-secondary= view.t("library.empty")
+				- else
+					.table-responsive
+						table.table.card-table.table-vcenter
+							thead
+								tr
+									th= view.t("tab.title")
+									th= view.t("tab.tuning")
+									th= view.t("tab.columns")
+									th= view.t("tab.modified")
+									th
+							tbody
+								- foreach (e; view.library)
+									- auto stamp = (cast(DateTime) e.modified).toISOExtString;
+									tr
+										td
+											a(href="/tabs/#{e.id}")= view.title(e.title)
+										td= view.tuningName(e.tuning)
+										td= e.columns
+										td
+											time(datetime="#{stamp}")= stamp[0 .. 10] ~ " " ~ stamp[11 .. 16]
+										td.text-end
+											form(method="post", action="/tabs/#{e.id}/delete", data-confirm="#{view.t(`library.confirmDelete`, view.title(e.title))}")
+												button.btn.btn-sm.btn-outline-danger(type="submit")= view.t("library.delete")

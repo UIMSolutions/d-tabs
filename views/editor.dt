@@ -1,0 +1,72 @@
+extends layout
+
+block content
+	- import std.conv : to;
+	- immutable base = "/tabs/" ~ view.id;
+	.row.row-cards
+		.col-12
+			.card
+				.card-header
+					form.row.g-2.flex-fill.align-items-center(method="post", action="#{base}/title", hx-post="#{base}/title", hx-target="#sheet")
+						.col
+							input.form-control(name="title", maxlength="200", value="#{view.tab.title}", placeholder="#{view.t(`tab.untitled`)}", aria-label="#{view.t(`tab.title`)}", autocomplete="off")
+						.col-auto
+							button.btn(type="submit")= view.t("editor.rename")
+						.col-auto.text-secondary= view.t("tab.tuning") ~ ": " ~ view.tuningName(view.tab.tuning.name)
+				#sheet.card-body(aria-live="polite")
+					include _sheet
+				.card-footer
+					.btn-list
+						form(method="post", action="#{base}/rests", hx-post="#{base}/rests", hx-target="#sheet")
+							button.btn(type="submit")= view.t("editor.rest")
+						form(method="post", action="#{base}/bars", hx-post="#{base}/bars", hx-target="#sheet")
+							button.btn(type="submit")= view.t("editor.bar")
+						form(method="post", action="#{base}/undo", hx-post="#{base}/undo", hx-target="#sheet")
+							button.btn(type="submit")= view.t("editor.undo")
+						form(method="post", action="#{base}/clear", hx-post="#{base}/clear", hx-target="#sheet", data-confirm="#{view.t(`editor.confirmClear`)}")
+							button.btn.btn-outline-danger(type="submit")= view.t("editor.clear")
+		.col-lg-6
+			form.card(method="post", action="#{base}/notes", hx-post="#{base}/notes", hx-target="#sheet")
+				.card-header
+					h2.card-title= view.t("editor.note")
+				.card-body
+					.row.g-2.align-items-end
+						.col-sm
+							label.form-label(for="string")= view.t("editor.string")
+							select#string.form-select(name="string")
+								- foreach_reverse (i; 0 .. view.tab.stringCount)
+									option(value="#{i}")= view.stringLabel(i)
+						.col-sm
+							label.form-label(for="fret")= view.t("editor.fret")
+							input#fret.form-control(type="number", name="fret", min="0", max="#{view.tab.maxFret}", value="0", required)
+						.col-sm-5
+							label.form-label(for="technique")= view.t("editor.technique")
+							select#technique.form-select(name="technique")
+								- foreach (x; view.techniques)
+									option(value="#{x.to!string}")= view.techniqueLabel(x)
+						.col-auto
+							button.btn.btn-primary(type="submit")= view.t("editor.add")
+		.col-lg-6
+			form.card(method="post", action="#{base}/chords", hx-post="#{base}/chords", hx-target="#sheet")
+				.card-header
+					h2.card-title= view.t("editor.chord")
+				.card-body
+					.row.g-2.align-items-end
+						.col
+							label.form-label(for="chord")= view.t("editor.chordFrets")
+							input#chord.form-control(name="chord", value="#{view.sampleChord}", autocomplete="off", required)
+						.col-auto
+							button.btn.btn-primary(type="submit")= view.t("editor.add")
+					.form-hint.mt-2= view.t("editor.chordHint")
+		.col-12
+			.card
+				.card-header
+					h2.card-title= view.t("editor.export")
+				.card-body
+					.btn-list
+						- foreach (f; view.formats)
+							- if (view.desktop)
+								form(method="post", action="#{base}/export/#{f}", hx-post="#{base}/export/#{f}", hx-target="#sheet")
+									button.btn(type="submit")= view.t("format." ~ f)
+							- else
+								a.btn(href="#{base}/export/#{f}", download)= view.t("format." ~ f)

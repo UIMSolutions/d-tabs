@@ -1,0 +1,19 @@
+h2= view.t("help.title")
+p= view.t("help.intro")
+- foreach (topic; ["library", "note", "chord", "technique", "edit", "files"])
+	h3= view.t("help." ~ topic ~ ".title")
+	p= view.t("help." ~ topic)
+h3= view.t("help.reading.title")
+p= view.t("help.reading")
+pre.staff.mb-3
+	| e|--0--12-----------|
+	| B|--0--------5h7----|
+	| G|--1---------------|
+	| D|--2---------------|
+	| A|--2---------------|
+	| E|--0---------------|
+h3= view.t("help.trouble.title")
+ul
+	li= view.t("help.trouble.connecting")
+	li= view.t("help.trouble.import")
+	li= view.t("help.trouble.port")

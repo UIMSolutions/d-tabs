@@ -1,0 +1,19 @@
+name "d-tabs"
+description "D-Tabs, guitar tablature editor in D: vibe.d + tabler.io + htmx, as a server or in a webview window, hexagonal architecture"
+authors "Ozan Nurettin Süel"
+copyright "Copyright © 2026, Ozan Nurettin Süel"
+license "Apache-2.0"
+targetType "executable"
+mainSourceFile "source/app.d"
+dependency "vibe-d:http" version="~>0.10.7"
+stringImportPaths "views" "config" "data"
+
+// Default: window through libwebview; --mode=server runs only the server
+configuration "desktop" {
+    libs "webview"
+}
+
+// Without libwebview: server only, used from a browser
+configuration "headless" {
+    versions "Headless"
+}

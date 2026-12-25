@@ -1,0 +1,5 @@
+extends layout
+
+block content
+	include _messages
+	a.btn.btn-primary(href="/")= view.t("app.back")

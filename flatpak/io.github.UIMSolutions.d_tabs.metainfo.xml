@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.UIMSolutions.d_tabs</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>D-Tabs</name>
+  <summary>Write guitar tablature and exchange it with Guitar Pro</summary>
+  <summary xml:lang="de">Gitarrentabulaturen schreiben und mit Guitar Pro austauschen</summary>
+  <summary xml:lang="ja">ギターのタブ譜を作成し、Guitar Proとデータを交換</summary>
+  <summary xml:lang="fr">Écrire des tablatures pour guitare et les échanger avec Guitar Pro</summary>
+  <summary xml:lang="es">Escribe tablaturas de guitarra e intercámbialas con Guitar Pro</summary>
+  <summary xml:lang="tr">Gitar tablatürü yazın ve Guitar Pro ile paylaşın</summary>
+  <developer id="io.github.uimsolutions">
+    <name>UIMSolutions</name>
+  </developer>
+  <description>
+    <p>
+      D-Tabs is a small editor for guitar tablature. Add notes, chords, rests and bar lines and
+      see the finished tab at once. Every change is saved immediately.
+    </p>
+    <p xml:lang="de">
+      D-Tabs ist ein kleiner Editor für Gitarrentabulaturen. Noten, Akkorde, Pausen und
+      Taktstriche erscheinen sofort im fertigen Tab. Jede Änderung wird gleich gespeichert.
+    </p>
+    <ul>
+      <li>Hammer-on, pull-off, slide, bend and vibrato</li>
+      <li xml:lang="de">Hammer-on, Pull-off, Slide, Bending und Vibrato</li>
+      <li>Standard, Drop D, DADGAD and Open G tunings</li>
+      <li xml:lang="de">Stimmungen Standard, Drop D, DADGAD und Open G</li>
+      <li>Import and export of text tabs and Guitar Pro 4 files</li>
+      <li xml:lang="de">Import und Export von Text-Tabs und Guitar-Pro-4-Dateien</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.UIMSolutions.d_tabs.desktop</launchable>
+  <url type="homepage">https://github.com/UIMSolutions/d-tabs</url>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="1.0.0" date="2026-12-25">
+      <description>
+        <p>First release with server and desktop mode, in six languages.</p>
+        <p xml:lang="de">Erste Version mit Server- und Desktop-Modus, in sechs Sprachen.</p>
+      </description>
+    </release>
+  </releases>
+</component>

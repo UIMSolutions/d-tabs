@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=D-Tabs
+GenericName=Guitar Tablature Editor
+GenericName[de]=Editor für Gitarrentabulaturen
+GenericName[ja]=ギタータブ譜エディター
+GenericName[fr]=Éditeur de tablatures pour guitare
+GenericName[es]=Editor de tablaturas de guitarra
+GenericName[tr]=Gitar tablatür düzenleyicisi
+Comment=Write guitar tablature and exchange it with Guitar Pro
+Comment[de]=Gitarrentabulaturen schreiben und mit Guitar Pro austauschen
+Comment[ja]=ギターのタブ譜を作成し、Guitar Proとデータを交換
+Comment[fr]=Écrire des tablatures pour guitare et les échanger avec Guitar Pro
+Comment[es]=Escribe tablaturas de guitarra e intercámbialas con Guitar Pro
+Comment[tr]=Gitar tablatürü yazın ve Guitar Pro ile paylaşın
+Exec=d-tabs
+Icon=io.github.UIMSolutions.d_tabs
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+Keywords=guitar;tab;tablature;chord;Gitarre;Tabulatur;guitare;guitarra;gitar;
+StartupNotify=true
+StartupWMClass=d-tabs

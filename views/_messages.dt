@@ -1,0 +1,4 @@
+- if (view.error.length)
+	.alert.alert-danger(role="alert")= view.error
+- if (view.notice.length)
+	.alert.alert-success(role="status")= view.notice

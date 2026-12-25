@@ -1,0 +1,4 @@
+include _messages
+- if (!view.tab.columns.length)
+	p.text-secondary= view.t("tab.empty")
+pre#staff.staff(tabindex="0", aria-label="#{view.t(`editor.preview`)}")= view.staff

@@ -1,0 +1,12 @@
+.yamlink/
+.ui5-tools/
+.dub/
+/d-tabs
+/d-tabs-test-*
+/tabulator
+*.o
+*.a
+.flatpak-builder/
+/build-dir/
+/repo/
+*.flatpak
